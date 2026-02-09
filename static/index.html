@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                MD Reader
+                <img src="/logo.png" alt="MD Reader Logo" class="sidebar-logo">
+            </div>
+
+            <div class="settings-group">
+                <h4>Appearance</h4>
+                <div class="theme-toggle-container">
+                    <label>
+                        <input type="radio" name="theme" value="dark" checked> <span>🌙</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="theme" value="light"> <span>☀️</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h4>Typography</h4>
+                <div class="font-controls">
+                    <div class="font-family-selector">
+                        <button class="font-btn active" data-font="sans" title="Sans-serif">Aa</button>
+                        <button class="font-btn" data-font="serif" title="Serif" style="font-family: serif;">Aa</button>
+                        <button class="font-btn" data-font="mono" title="Monospace"
+                            style="font-family: monospace;">Aa</button>
+                    </div>
+                    <div class="font-size-selector">
+                        <button id="btn-font-decrease" class="icon-btn-small" title="Decrease Size">-</button>
+                        <span id="font-size-display">100%</span>
+                        <button id="btn-font-increase" class="icon-btn-small" title="Increase Size">+</button>
+                    </div>
+                </div>
+
+                <div class="sidebar-actions">
+                    <button id="btn-export-json" class="secondary-btn" title="Export Annotations"
+                        style="width:100%; margin-top:10px;">💾 Export JSON</button>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <h4>Background</h4>
+                <div class="bg-selector">
+                    <button class="bg-btn active" data-bg="solid" title="Solid"></button>
+                    <button class="bg-btn" data-bg="notebook" title="Notebook"></button>
+                    <button class="bg-btn" data-bg="dots" title="Dots"></button>
+                    <button class="bg-btn" data-bg="grid" title="Grid"></button>
+                </div>
+            </div>
+
+            <div class="file-list-header">Recent Files</div>
+            <div class="file-list-container">
+                <ul id="file-list">
+                    <!-- Files will be injected here -->
+                </ul>
+            </div>
+
+            <div class="upload-container">
+                <input type="file" id="file-upload" accept=".html,.md" hidden>
+                <label for="file-upload" class="upload-btn">📤 Upload File</label>
+            </div>
+        </aside>
+        <main class="content-area">
+            <div class="header-toolbar">
+                <button id="btn-toggle-sidebar" class="icon-btn-header" title="Toggle Sidebar">☰</button>
+                <button id="btn-toggle-search" class="icon-btn-header" title="Search">🔍</button>
+            </div>
+
+            <div id="search-bar" class="search-bar hidden">
+                <input type="text" id="search-input" placeholder="Find in document...">
+                <button id="btn-search-prev" title="Previous">▲</button>
+                <button id="btn-search-next" title="Next">▼</button>
+                <button id="btn-search-close" title="Close">×</button>
+                <span id="search-count"></span>
+            </div>
+
+            <div id="welcome-message" class="welcome-screen">
+                <h3>Select a file to start reading</h3>
+                <p>Support for HTML and Markdown files with annotation capabilities.</p>
+                <div class="welcome-actions">
+                    <button id="btn-welcome-upload" class="primary-btn">Upload File</button>
+                    <button id="btn-welcome-recents" class="secondary-btn">Open Recents</button>
+                </div>
+            </div>
+            <div id="reader-container" class="reader-view hidden">
+                <div id="doc-content" class="document-content">
+                    <!-- Document content goes here -->
+                </div>
+            </div>
+            <div id="minimap" class="minimap-container hidden">
+                <!-- Minimap dots will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Menu/Tooltip for selection (initially hidden) -->
+    <!-- Floating Toolbar -->
+    <div id="annotation-tooltip" class="tooltip-toolbar hidden">
+        <!-- Highlights -->
+        <div class="tool-group">
+            <button id="btn-highlight-yellow" class="color-dot yellow" title="Yellow"></button>
+            <button id="btn-highlight-green" class="color-dot green" title="Green"></button>
+            <button id="btn-highlight-blue" class="color-dot blue" title="Blue"></button>
+            <button id="btn-highlight-red" class="color-dot red" title="Error"></button>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- Underline Submenu -->
+        <div class="tool-group underline-group">
+            <span class="tool-icon" title="Underline Style"><u>U</u></span>
+            <div class="submenu">
+                <button id="btn-underline-default" class="color-dot default" title="Default"></button>
+                <button id="btn-underline-red" class="color-dot red" title="Red"></button>
+                <button id="btn-underline-blue" class="color-dot blue" title="Blue"></button>
+                <button id="btn-underline-green" class="color-dot green" title="Green"></button>
+            </div>
+        </div>
+
+        <div class="separator"></div>
+
+        <!-- Strikethrough -->
+        <button id="btn-strikethrough" class="tool-icon" title="Strikethrough"><s>S</s></button>
+
+        <div class="separator"></div>
+
+        <button id="btn-add-comment" class="tool-icon" title="Add Note">📝</button>
+    </div>
+
+    <!-- Comment Input Dialog (initially hidden) -->
+    <div id="comment-dialog" class="dialog-overlay hidden">
+        <div class="dialog-box">
+            <h3>Add Note</h3>
+            <textarea id="comment-text" placeholder="Type your observation..."></textarea>
+            <div class="dialog-actions">
+                <button id="btn-delete-annotation" class="danger-btn hidden">Delete</button>
+                <div style="flex:1"></div> <!-- Spacer -->
+                <button id="btn-cancel-comment" class="secondary-btn">Cancel</button>
+                <button id="btn-save-comment" class="primary-btn">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar Annotations Panel (could be part of sidebar or slide-over) -->
+    <!-- For simplicity, we'll render comments inside the text or on hover for now, 
+         maybe add a list later if requested. -->
+
+    <script src="js/font-settings.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

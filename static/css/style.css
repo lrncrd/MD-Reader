@@ -1,0 +1,1310 @@
+:root {
+    /* Dark Theme (Default) */
+    --bg-app: #0f1115;
+    --bg-sidebar: rgba(22, 27, 34, 0.7);
+    --bg-content: #161b22;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent: #58a6ff;
+    --border-color: #30363d;
+    --hover-color: rgba(177, 186, 196, 0.12);
+
+    --highlight-yellow: rgba(255, 215, 0, 0.4);
+    --highlight-green: rgba(50, 205, 50, 0.4);
+    --highlight-blue: rgba(65, 105, 225, 0.4);
+    --underline-color: #ff5252;
+
+    --bg-tooltip: #21262d;
+    --bg-dialog: #1c2128;
+    --bg-input: #0d1117;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Georgia', serif;
+    --font-mono: 'Consolas', monospace;
+    --current-font: var(--font-main);
+    --base-font-size: 16px;
+}
+
+[data-theme="light"] {
+    --bg-app: #ffffff;
+    --bg-sidebar: #f6f8fa;
+    --bg-content: #ffffff;
+    --text-primary: #1f2328;
+    --text-secondary: #656d76;
+    --accent: #0969da;
+    --border-color: #d0d7de;
+    --hover-color: rgba(208, 215, 222, 0.32);
+
+    --highlight-yellow: rgba(255, 215, 0, 0.5);
+    --highlight-green: rgba(50, 205, 50, 0.5);
+    --highlight-blue: rgba(65, 105, 225, 0.5);
+
+    --bg-tooltip: #ffffff;
+    --bg-dialog: #ffffff;
+    --bg-input: #f6f8fa;
+    --shadow-color: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    /* Kept for body structure */
+}
+
+/* Layout */
+.app-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100vh;
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(12px);
+    border-left: 1px solid var(--border-color);
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+    padding: 20px;
+    z-index: 1000;
+
+    transform: translateX(285px);
+    /* Peek behavior */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar:hover {
+    transform: translateX(0);
+}
+
+/* Sidebar Handle Visual Cue */
+.sidebar::before {
+    content: "◀";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 10px;
+    opacity: 0.5;
+}
+
+.sidebar:hover::before {
+    opacity: 0;
+}
+
+.brand {
+    padding: 0 0 16px 0;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand h2 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    background: linear-gradient(90deg, #58a6ff, #a371f7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 4px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background: var(--hover-color);
+    color: var(--text-primary);
+}
+
+.file-list-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0;
+}
+
+.file-list-header {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.upload-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    text-align: center;
+    border-radius: 8px;
+    margin-top: 20px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.upload-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--hover-color);
+}
+
+.file-list-container ul {
+    list-style: none;
+}
+
+.file-item {
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+}
+
+.file-item:hover {
+    background: var(--hover-color);
+    color: var(--text-primary);
+    transform: translateX(4px);
+}
+
+.file-item.active {
+    background: rgba(88, 166, 255, 0.15);
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+}
+
+.file-delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0;
+    transition: all 0.2s;
+    margin-left: 8px;
+}
+
+.file-item:hover .file-delete-btn {
+    opacity: 0.6;
+}
+
+.file-delete-btn:hover {
+    opacity: 1 !important;
+    background: rgba(255, 82, 82, 0.2);
+    color: #ff5252;
+}
+
+/* Removed redundant right-sidebar block */
+
+/* Settings Groups */
+.settings-group {
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.settings-group h4 {
+    margin: 0 0 10px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+
+/* Theme Toggle (Radio) */
+.theme-toggle-container {
+    display: flex;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 4px;
+}
+
+.theme-toggle-container label {
+    flex: 1;
+    text-align: center;
+    cursor: pointer;
+}
+
+.theme-toggle-container input {
+    display: none;
+}
+
+.theme-toggle-container span {
+    display: block;
+    padding: 6px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.theme-toggle-container input:checked+span {
+    background: var(--accent);
+    /* Using existing accent var */
+    color: white;
+}
+
+/* Background Selector */
+.bg-selector {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.bg-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: var(--bg-content);
+    /* Base color for all previews */
+    background-position: center;
+    /* Center the patterns */
+}
+
+.bg-btn:hover,
+.bg-btn.active {
+    border-color: var(--accent);
+    /* Using existing accent var */
+    transform: scale(1.05);
+}
+
+.bg-btn[data-bg="solid"] {
+    background: var(--bg-content);
+}
+
+/* Using existing bg-content var */
+.bg-btn[data-bg="notebook"] {
+    background-image: repeating-linear-gradient(transparent, transparent 19px, rgba(100, 100, 100, 0.1) 20px);
+}
+
+.bg-btn[data-bg="dots"] {
+    background-image: radial-gradient(rgba(100, 100, 100, 0.2) 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+.bg-btn[data-bg="grid"] {
+    background-image:
+        linear-gradient(rgba(100, 100, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 100, 100, 0.1) 1px, transparent 1px);
+    background-size: 10px 10px;
+}
+
+/* --- Main Content --- */
+.content-area {
+    flex: 1;
+    position: relative;
+    background-color: var(--bg-app);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    margin-right: 15px;
+    /* Space for the peek */
+    height: 100vh;
+    overflow-y: auto;
+    /* Enable scroll */
+    overflow-x: hidden;
+    transition: margin-left 0.3s ease;
+    scroll-behavior: auto;
+    /* Important for instant jumps in anchoring */
+}
+
+/* Focus Mode */
+.focus-mode .sidebar {
+    transform: translateX(100%);
+    /* Move off screen right */
+}
+
+/* Adjust sidebar behavior: it's fixed right currently. 
+   Wait, original CSS says:
+   .sidebar { right: 0; ... transform: translateX(285px); } 
+   and on hover translateX(0).
+   The "sidebar" is actually a Peek sidebar on the RIGHT. 
+   Wait, the HTML structure is sidebar THEN main. 
+   Line 16: <aside class="sidebar" id="sidebar">
+   Line 70: .sidebar { right: 0; ... }
+   Wait, if it's on the right, why is it first in DOM?
+   Let's check line 52: <main class="content-area"> is AFTER aside.
+   
+   If sidebar is fixed right, main should be full width or have margin-right.
+   Line 278: margin-right: 15px; // Space for peek.
+   
+   If user wants "Focus Mode", they probably mean "Hide Sidebar completely" (stop peeking).
+   OR, maybe they want the sidebar on the LEFT? 
+   The current design seems to be "Sidebar on Right (Peeking)".
+   
+   Let's assume Focus Mode means "Hide Sidebar and remove margin".
+*/
+
+.sidebar.hidden {
+    display: none;
+}
+
+.content-area.expanded {
+    margin-right: 0;
+}
+
+/* Header Toolbar */
+.header-toolbar {
+    position: sticky;
+    top: 0;
+    right: 0;
+    /* Sticky doesn't use right like absolute, but helpful if we change context */
+    align-self: flex-end;
+    /* Push to right if flex column */
+    z-index: 50;
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    margin-bottom: -72px;
+    /* Pull content up so toolbar floats over/mixes or just takes space? 
+                             If sticky, it takes space. User probably wants it purely floating over. 
+                             If we want "floating over" but "fixed", sticky is hard if we want overlay.
+                             Actually, if we use sticky, it pushes content down.
+                             Let's try absolute inside a fixed wrapper? No.
+                             
+                             Let's go back to fixed but right aligned to the content-area.
+                             Container is flex. 
+                             */
+    float: right;
+    /* Sticky + float? No. */
+}
+
+/* Better approach for "floating" sticky:
+   If we want it to float OVER content but stick:
+   It needs to be sticky, but with height 0 or negative margin?
+   Margin-bottom -height.
+*/
+.header-toolbar {
+    position: sticky;
+    top: 20px;
+    margin-left: auto;
+    /* Push to right */
+    right: 20px;
+    /* Only works for absolute/fixed */
+    margin-right: 20px;
+    width: fit-content;
+    z-index: 50;
+    /* Make it mix blend? or background? */
+}
+
+.icon-btn-header {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all 0.2s;
+    width: 32px;
+    /* Fixed size for hits */
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn-header:hover {
+    opacity: 1;
+    color: var(--accent);
+}
+
+/* Legacy sidebar-toggle cleanup if needed, but we replaced the HTML structure so CSS class reuse is good */
+
+/* Search Bar */
+.search-bar {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-tooltip);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    z-index: 100;
+    animation: popIn 0.2s;
+}
+
+.search-bar input {
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 6px 12px;
+    border-radius: 4px;
+    outline: none;
+    width: 200px;
+    font-family: inherit;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+}
+
+.search-bar button {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.search-bar button:hover {
+    background: var(--hover-color);
+    color: var(--text-primary);
+}
+
+#search-count {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    min-width: 40px;
+    text-align: center;
+}
+
+/* Search Matches */
+.search-match {
+    background-color: rgba(255, 165, 0, 0.4);
+    /* Orange-ish */
+    color: inherit;
+    border-radius: 2px;
+}
+
+.search-match.active {
+    background-color: #ffa500;
+    color: #000;
+    box-shadow: 0 0 0 2px rgba(255, 165, 0, 0.5);
+}
+
+/* Font Controls */
+.font-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.font-family-selector {
+    display: flex;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.font-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.font-btn:hover,
+.font-btn.active {
+    background: var(--bg-content);
+    color: var(--text-primary);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.font-size-selector {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 4px 12px;
+    border-radius: 8px;
+}
+
+.icon-btn-small {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+}
+
+.icon-btn-small:hover {
+    background: var(--hover-color);
+}
+
+#font-size-display {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Reader View */
+.welcome-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+.welcome-actions {
+    margin-top: 32px;
+    display: flex;
+    gap: 16px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--accent), #a371f7);
+    color: white;
+    box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(88, 166, 255, 0.4);
+    filter: brightness(1.1);
+}
+
+.secondary-btn {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    border-color: var(--border-color);
+    backdrop-filter: blur(10px);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--text-secondary);
+    transform: translateY(-2px);
+}
+
+.sidebar-logo {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-left: 10px;
+    /* Switched margin since it's on the right now */
+    margin-right: 0;
+}
+
+.document-content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    line-height: 1.7;
+    font-size: var(--base-font-size);
+    font-family: var(--current-font);
+    transition: font-size 0.2s, font-family 0.2s;
+}
+
+.document-content h1,
+.document-content h2,
+.document-content h3 {
+    margin-top: 1.5em;
+    margin-bottom: 0.8em;
+    color: var(--text-primary);
+}
+
+.document-content p {
+    margin-bottom: 1.2em;
+}
+
+.document-content code {
+    background: rgba(110, 118, 129, 0.4);
+    padding: 0.2em 0.4em;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+}
+
+/* Markdown Tables */
+.document-content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+}
+
+.document-content th,
+.document-content td {
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    text-align: left;
+}
+
+.document-content th {
+    background-color: var(--bg-sidebar);
+    font-weight: 600;
+}
+
+.document-content tr:nth-child(even) {
+    background-color: var(--hover-color);
+}
+
+.document-content pre {
+    background: #161b22;
+    padding: 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+}
+
+.document-content img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Tooltip & Dialogs */
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.tooltip-toolbar {
+    position: absolute;
+    background: var(--bg-tooltip);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    /* Pill shape */
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    z-index: 100;
+    transition: opacity 0.2s, transform 0.2s;
+    animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: nowrap;
+}
+
+.tool-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+}
+
+/* Tool Icons */
+.tool-icon {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tool-icon:hover {
+    background: var(--hover-color);
+    color: var(--accent);
+}
+
+/* Color Dots */
+.color-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.color-dot:hover {
+    transform: scale(1.2);
+}
+
+/* Colors */
+.color-dot.yellow {
+    background-color: #ffd700;
+}
+
+.color-dot.green {
+    background-color: #32cd32;
+}
+
+.color-dot.blue {
+    background-color: #4169e1;
+}
+
+.color-dot.red {
+    background-color: #ff5252;
+}
+
+.color-dot.black {
+    background-color: #333;
+}
+
+.color-dot.default {
+    background-color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+[data-theme="light"] .color-dot.default {
+    background-color: #333;
+}
+
+/* Submenu logic */
+.submenu {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--bg-tooltip);
+    padding: 8px;
+    border-radius: 12px;
+    display: flex;
+    gap: 6px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 15px var(--shadow-color);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.2s;
+    transition-delay: 0.2s;
+    /* Delay hiding */
+    z-index: 200;
+}
+
+.submenu::before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 20px;
+}
+
+.underline-group:hover .submenu {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+    transition-delay: 0s;
+}
+
+/* Dialog */
+.dialog-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    backdrop-filter: blur(4px);
+}
+
+.dialog-box {
+    background: var(--bg-dialog);
+    padding: 24px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 20px 40px var(--shadow-color);
+    animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: center;
+}
+
+.dialog-box h3 {
+    margin-bottom: 16px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.dialog-box textarea {
+    width: 100%;
+    height: 100px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    padding: 12px;
+    font-family: var(--font-main);
+    resize: none;
+    margin-bottom: 16px;
+}
+
+.dialog-box textarea:focus {
+    outline: 1px solid var(--accent);
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    border: none;
+    font-size: 0.9rem;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: white;
+}
+
+.primary-btn:hover {
+    filter: brightness(1.1);
+}
+
+.secondary-btn {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.secondary-btn:hover {
+    border-color: var(--text-primary);
+    color: var(--text-primary);
+}
+
+.danger-btn {
+    background: transparent;
+    color: #ff5252;
+    border: 1px solid #ff5252;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.danger-btn:hover {
+    background: rgba(255, 82, 82, 0.1);
+}
+
+/* Highlights & Underlines */
+mark {
+    cursor: pointer;
+    border-radius: 2px;
+    color: inherit;
+    transition: background 0.2s;
+    position: relative;
+    display: inline;
+    background-color: transparent;
+    /* Default */
+}
+
+mark.highlight-yellow {
+    background-color: var(--highlight-yellow);
+}
+
+mark.highlight-green {
+    background-color: var(--highlight-green);
+}
+
+mark.highlight-blue {
+    background-color: var(--highlight-blue);
+}
+
+mark.highlight-red {
+    background-color: rgba(255, 82, 82, 0.4);
+    border-bottom: 2px dashed #ff5252;
+}
+
+mark.style-underline {
+    border-bottom: 2px solid var(--text-primary);
+    background-color: transparent;
+}
+
+mark.style-underline-red {
+    border-bottom: 2px solid #ff5252;
+    background-color: transparent;
+}
+
+mark.style-underline-blue {
+    border-bottom: 2px solid #4169e1;
+    background-color: transparent;
+}
+
+mark.style-underline-green {
+    border-bottom: 2px solid #32cd32;
+    background-color: transparent;
+}
+
+mark.style-note {
+    background-color: transparent;
+    border-bottom: 1px dotted var(--text-secondary);
+    /* Subtle indication */
+}
+
+mark.style-strikethrough {
+    background-color: transparent;
+    text-decoration: line-through;
+    text-decoration-color: var(--text-secondary);
+    text-decoration-thickness: 2px;
+    opacity: 0.7;
+}
+
+/* Button Colors */
+.color-btn.yellow {
+    background-color: var(--highlight-yellow);
+}
+
+.color-btn.green {
+    background-color: var(--highlight-green);
+}
+
+.color-btn.blue {
+    background-color: var(--highlight-blue);
+}
+
+.color-btn.red {
+    background-color: #ff5252;
+}
+
+mark:hover {
+    filter: brightness(0.95);
+}
+
+/* Post-it Note Style */
+/* Post-it Note Style - Pure CSS Icon */
+.post-it-marker {
+    display: block;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, #ffd700 85%, #d4b000 85%);
+    border-radius: 2px 2px 8px 2px;
+    /* Bottom right rounded */
+
+    position: absolute;
+    top: -22px;
+    right: 0;
+
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+    z-index: 50;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Small folded corner effect via gradient or pseudo element? 
+   Gradient above handles it simply. Let's add a pseudo element for lines to look like text */
+.post-it-marker::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    left: 4px;
+    width: 8px;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.3);
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
+}
+
+/* Hover Effect: Scale up and rotate slightly */
+.post-it-marker:hover {
+    transform: scale(1.3) rotate(-5deg);
+    box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.4);
+    z-index: 100;
+}
+
+/* Custom Tooltip inside Marker */
+.post-it-tooltip {
+    position: absolute;
+    bottom: 140%;
+    /* Above the marker */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px) scale(0.9);
+    width: max-content;
+    max-width: 250px;
+    background-color: #333;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    white-space: normal;
+    /* Allow wrapping */
+}
+
+/* Tooltip Arrow */
+.post-it-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
+
+.post-it-marker:hover .post-it-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+/* Delete Marker (Trash Can) */
+.delete-marker {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background-color: #ff5252;
+    border-radius: 4px;
+
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+
+    cursor: pointer;
+    font-size: 12px;
+    color: white;
+    /* Emoji color or text color */
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    z-index: 55;
+    /* Below tooltip but above text */
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.delete-marker.visible,
+.delete-marker:hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) scale(1);
+}
+
+.delete-marker:hover {
+    transform: translateX(-50%) scale(1.15);
+    background-color: #ff1744;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Document Background Presets */
+/* .document-content.bg-solid handled by default CSS var */
+
+.document-content.bg-notebook {
+    /* Use linear-gradient that repeats via background-size */
+    /* 1.8em matches line-height. Gradient puts line at bottom. */
+    background-image: linear-gradient(transparent 95%, rgba(100, 100, 100, 0.15) 96%);
+    background-size: 100% 1.8em;
+    background-attachment: local;
+    /* Scrolls with content */
+
+    line-height: 1.8 !important;
+    /* Lock line-height to match bg-size */
+
+    padding-left: 60px !important;
+    /* Margin line */
+    border-left: 2px solid rgba(255, 100, 100, 0.3);
+}
+
+/* Enforce vertical rhythm so text sits on lines even after paragraph breaks */
+.document-content.bg-notebook p,
+.document-content.bg-notebook h1,
+.document-content.bg-notebook h2,
+.document-content.bg-notebook h3,
+.document-content.bg-notebook h4,
+.document-content.bg-notebook ul,
+.document-content.bg-notebook ol,
+.document-content.bg-notebook li,
+.document-content.bg-notebook blockquote {
+    margin-bottom: 1.8rem;
+    /* Matches line-height if font-size is base? No. */
+    /* rem is relative to root. em is relative to current font. */
+    /* We want em because line-height is unitless (relative to local font size) */
+    margin-bottom: 1.8em;
+    margin-top: 0;
+    line-height: 1.8 !important;
+    /* Ensure headers also align (or multiples) */
+}
+
+.document-content.bg-dots {
+    background-image: radial-gradient(rgba(100, 100, 100, 0.2) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.document-content.bg-grid {
+    background-image:
+        linear-gradient(rgba(100, 100, 100, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(100, 100, 100, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #30363d;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #484f58;
+}
+
+/* Minimap */
+.minimap-container {
+    position: fixed;
+    top: 60px;
+    /* Below header if any, or just spacing */
+    bottom: 20px;
+    right: 20px;
+    width: 16px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    z-index: 90;
+    pointer-events: none;
+    /* Let clicks pass through if empty, but dots need pointer-events */
+}
+
+.minimap-container .minimap-dot {
+    position: absolute;
+    left: 2px;
+    width: 12px;
+    height: 4px;
+    /* Thin line or dot */
+    border-radius: 2px;
+    pointer-events: auto;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: transform 0.1s;
+}
+
+.minimap-container .minimap-dot:hover {
+    transform: scaleX(1.5);
+    opacity: 1;
+}
+
+/* Colors for minimap match highlights */
+.minimap-dot.yellow {
+    background-color: #ffd700;
+}
+
+.minimap-dot.green {
+    background-color: #32cd32;
+}
+
+.minimap-dot.blue {
+    background-color: #4169e1;
+}
+
+.minimap-dot.red {
+    background-color: #ff5252;
+}
+
+.minimap-dot.note {
+    background-color: #fff;
+    border: 1px solid #333;
+}
